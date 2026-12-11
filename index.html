@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ec2f5c">
+  <meta name="description" content="Crea la tua cartolina magica da Parigi imparando le prime parole in francese.">
+  <title>Bonjour Paris! – Ma carte postale magique</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Ricomincia"><span>♥</span> Bonjour Paris!</a>
+    <div class="top-actions">
+      <button id="musicBtn" class="icon-btn" type="button" aria-label="Attiva o disattiva la musica">♫ <span>Musica</span></button>
+      <label class="volume" aria-label="Volume"><span>🔊</span><input id="volume" type="range" min="0" max="100" value="65"></label>
+      <button id="fullBtn" class="icon-btn" type="button" aria-label="Schermo intero">⛶ <span>Schermo intero</span></button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="screen active hero" data-screen="home">
+      <div class="hero-copy">
+        <p class="eyebrow">OPEN DAY · UN VIAGGIO DI 5 MINUTI</p>
+        <h1>Bonjour Paris!<br><em>Ma carte postale magique</em></h1>
+        <p class="lead">Scegli il tuo avatar, scopri le prime parole in francese e crea una vera cartolina da portare con te.</p>
+        <button class="primary jumbo" data-next="name" type="button">Inizia il viaggio <span>→</span></button>
+        <p class="micro">Nessuna registrazione · Nessuna foto · Adatto dai 10 anni</p>
+      </div>
+      <div class="hero-visual" aria-label="Parigi, Torre Eiffel e cartolina">
+        <div class="postcard teaser"><span class="stamp">PARIS<br>2026</span><b>BONJOUR!</b><small>La tua avventura comincia qui</small></div>
+        <div class="eiffel">✦</div>
+      </div>
+    </section>
+
+    <section class="screen panel" data-screen="name">
+      <div class="step-head"><span>PREPARA IL PASSAPORTO</span><h2>Comment tu t’appelles?</h2><p>In francese significa: “Come ti chiami?”</p></div>
+      <div class="name-card">
+        <label for="nameInput">Il tuo nome</label>
+        <input id="nameInput" maxlength="18" autocomplete="off" placeholder="Scrivi qui…">
+        <p>La risposta sarà: <strong>Je m’appelle <span id="nameEcho">…</span></strong></p>
+        <button id="nameNext" class="primary" type="button" disabled>Continua <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="screen panel" data-screen="avatar">
+      <div class="progress"><b>1</b><span>Avatar</span><i></i><b>2</b><span>Paris</span><i></i><b>3</b><span>Défis</span><i></i><b>4</b><span>Carte</span></div>
+      <div class="step-head"><span>ÉTAPE 1</span><h2>Choisis ton avatar</h2><p>Scegli il compagno di viaggio che ti rappresenta.</p></div>
+      <div id="avatars" class="avatar-grid" role="radiogroup" aria-label="Avatar"></div>
+      <div class="nav"><button class="ghost" data-back="name">← Indietro</button><button id="avatarNext" class="primary" disabled>Continua →</button></div>
+    </section>
+
+    <section class="screen panel" data-screen="place">
+      <div class="progress"><b class="done">✓</b><span>Avatar</span><i></i><b>2</b><span>Paris</span><i></i><b>3</b><span>Défis</span><i></i><b>4</b><span>Carte</span></div>
+      <div class="step-head"><span>ÉTAPE 2</span><h2>Où vas-tu à Paris?</h2><p>Dove vuoi ambientare la tua cartolina?</p></div>
+      <div id="places" class="place-grid" role="radiogroup" aria-label="Luoghi di Parigi"></div>
+      <div class="nav"><button class="ghost" data-back="avatar">← Indietro</button><button id="placeNext" class="primary" disabled>Partiamo! →</button></div>
+    </section>
+
+    <section class="screen panel challenge" data-screen="challenge1">
+      <div class="progress"><b class="done">✓</b><span>Avatar</span><i></i><b class="done">✓</b><span>Paris</span><i></i><b>3</b><span>Défis</span><i></i><b>4</b><span>Carte</span></div>
+      <div class="score">DÉFI 1/3 <span>⭐ <b id="stars">0</b></span></div>
+      <div class="challenge-card"><div class="scene-icon">☀️</div><h2>È mattina. Come saluti?</h2><p>Scegli la parola francese giusta.</p><div class="answers" data-correct="Bonjour"><button>Bonsoir</button><button>Bonjour</button><button>Au revoir</button></div><div class="feedback" aria-live="polite"></div></div>
+    </section>
+
+    <section class="screen panel challenge" data-screen="challenge2">
+      <div class="score">DÉFI 2/3 <span>⭐ <b class="starsCopy">1</b></span></div>
+      <div class="challenge-card"><div class="scene-icon">💬</div><h2>Presentati in francese</h2><p>Tocca le parole nell’ordine corretto.</p><div id="sentence" class="sentence"><span>La frase apparirà qui</span></div><div id="words" class="word-bank"><button>m’appelle</button><button>Je</button><button id="nameWord"></button></div><button id="resetWords" class="mini">Ricomincia</button><div class="feedback" aria-live="polite"></div></div>
+    </section>
+
+    <section class="screen panel challenge" data-screen="challenge3">
+      <div class="score">DÉFI 3/3 <span>⭐ <b class="starsCopy">2</b></span></div>
+      <div class="challenge-card"><div class="scene-icon">✉️</div><h2>Scegli il messaggio</h2><p>Quale frase vuoi scrivere sulla cartolina?</p><div id="phrases" class="phrase-list"><button data-phrase="Bonjour de Paris!">Bonjour de Paris! <small>Un saluto da Parigi!</small></button><button data-phrase="J’aime Paris!">J’aime Paris! <small>Amo Parigi!</small></button><button data-phrase="J’aime le français!">J’aime le français! <small>Amo il francese!</small></button><button data-phrase="À bientôt!">À bientôt! <small>A presto!</small></button></div></div>
+    </section>
+
+    <section class="screen panel" data-screen="decorate">
+      <div class="progress"><b class="done">✓</b><span>Avatar</span><i></i><b class="done">✓</b><span>Paris</span><i></i><b class="done">✓</b><span>Défis</span><i></i><b>4</b><span>Carte</span></div>
+      <div class="step-head"><span>ÉTAPE 4</span><h2>Décore ta carte!</h2><p>Aggiungi un adesivo e scegli il colore.</p></div>
+      <div class="studio"><div id="preview" class="postcard-preview"><img id="previewBg" alt=""><div class="shade"></div><img id="previewAvatar" class="card-avatar" alt="Avatar"><div class="card-copy"><small>CARTE POSTALE · PARIS</small><strong id="previewPhrase"></strong><span id="previewName"></span></div><div id="previewSticker" class="card-sticker">🥐</div></div><aside><h3>Colore</h3><div id="colors" class="color-row"><button data-color="#ed2d5a" style="--c:#ed2d5a" aria-label="Rosa"></button><button data-color="#1976d2" style="--c:#1976d2" aria-label="Blu"></button><button data-color="#7b2cbf" style="--c:#7b2cbf" aria-label="Viola"></button><button data-color="#f28c28" style="--c:#f28c28" aria-label="Arancio"></button></div><h3>Adesivo</h3><div id="stickers" class="sticker-row"><button>🥐</button><button>🗼</button><button>❤️</button><button>🥖</button><button>🇫🇷</button></div><button id="finishBtn" class="primary">Crea la cartolina ✨</button></aside></div>
+    </section>
+
+    <section class="screen panel finale" data-screen="final">
+      <div class="confetti" aria-hidden="true"></div>
+      <div class="step-head"><span>BRAVO!</span><h2>Ta carte postale est prête!</h2><p>La tua cartolina è pronta. Hai già imparato le tue prime frasi in francese.</p></div>
+      <canvas id="finalCanvas" width="1200" height="675" aria-label="Cartolina finale"></canvas>
+      <div class="final-actions"><button id="downloadBtn" class="primary">⬇ Scarica la cartolina</button><button id="shareBtn" class="ghost">↗ Condividi</button><button id="restartBtn" class="ghost">↻ Nuova cartolina</button></div>
+      <div class="phone-card"><div><b>Portala sul telefono</b><p>Inquadra il QR e riapri la tua cartolina.</p></div><img id="qrImage" alt="QR code della cartolina"></div>
+    </section>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
